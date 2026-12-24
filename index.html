@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --ink: #2e2622;
+      --muted: #6c5f58;
+      --gold: #c9a96e;
+      --rose: #d8b4b8;
+      --border: rgba(46, 38, 34, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top right, #f3e8e9 0%, transparent 45%),
+                  radial-gradient(circle at bottom left, #eef2e8 0%, transparent 45%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 28px 16px 80px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .hero { text-align: center; padding: 36px 12px 28px; }
+    .eyebrow { letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem; color: var(--muted); }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 10px 0; font-weight: 500; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: 0 12px 30px rgba(46, 38, 34, 0.05);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .polaroid {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px 16px;
+      text-align: center;
+    }
+    .frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #efe6dc, var(--rose));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .fallback {
+      display: none;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .frame.missing .fallback { display: block; }
+    .caption { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+    .media-box { display: flex; flex-direction: column; gap: 12px; }
+    video, audio { width: 100%; border-radius: 12px; }
+    .status { font-size: 0.88rem; color: var(--muted); }
+    button {
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">A Birthday Keepsake</div>
+      <h1>Happy Birthday</h1>
+      <p style="color: var(--muted); max-width: 560px; margin: 0 auto;">
+        Grateful for the laughs, the late nights, the effort you put into every room you walk into, and the steadiness you bring.
+      </p>
+    </header>
+
+    <section class="card media-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">Audio &amp; Clip</h2>
+        <button type="button" id="playBtn">Play Sound</button>
+      </div>
+      <video id="clipPlayer" controls playsinline preload="metadata" src="./AQNivSt79t9_Rg1jOw9Mf55KBWXxj1mJhMgcvxq2-87NkWzBMwZf92rfc_h3PWBPDBtv5hORkjBROz1MDaDs7srv.mp4"></video>
+      <div id="mediaStatus" class="status">Tap Play if iPhone Safari waits for a manual start.</div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Moments</h2>
+      <div class="grid" id="gallery"></div>
+    </section>
+
+    <section class="card" style="text-align:center;">
+      <p style="margin:0; font-style:italic; color:var(--muted);">
+        Wishing you a year full of peace, good company, and days that feel as bright as they look.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const PHOTOS = [
+      {
+        file: "GEM_PHOTO_BB42F9EB-CB6F-4B99-80F6-EC79A74A4B72_L0_001_AC63964F-E255-4110-80A9-89361ACACFB3_e9ac3e6d-3069-4a9c-943c-7866fdbf8949.jpeg",
+        caption: "Evening lights"
+      },
+      {
+        file: "GEM_PHOTO_4FEC0FC3-690A-4AF3-8AC1-206B6EA8CEE7_L0_001_22216E88-F52B-4782-B8AA-5EAC8FF4712A_80a6f0f1-c4a4-43ee-b5ad-7f6a67ce3884.jpeg",
+        caption: "After dark"
+      },
+      {
+        file: "GEM_PHOTO_BC4A57D0-F996-4445-8C09-6BD89AACA2CF_L0_001_56BD3C82-369C-4CE4-9C20-ED6AE8B872BC_a4517693-5581-4491-8da0-bafe146887ee.jpeg",
+        caption: "Rose & gold"
+      },
+      {
+        file: "GEM_PHOTO_8039E428-0DB2-47FB-872F-96618CD92781_L0_001_202B4597-10EE-46C0-A40F-8C51FE087539_a3737b42-00e5-4ddf-a118-65691ea04ecf.jpeg",
+        caption: "Warm corner"
+      },
+      {
+        file: "GEM_PHOTO_9301DB4A-B3E1-4CDF-B93F-515D65A2C4A0_L0_001_BD689687-91D4-4E93-8763-9080E361C3F0_22fb31d3-7a6a-4eae-89b8-6defabaa58fb.jpeg",
+        caption: "Henna & maroon"
+      },
+      {
+        file: "GEM_PHOTO_B634B47F-2262-4E70-A6AD-CB10D6814CAA_L0_001_0D5E3F47-E9EB-4A63-9857-FB7C893B4B92_291aa561-e9e6-42f8-bac8-e9e056bc78fb.jpeg",
+        caption: "Under the arch"
+      }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    PHOTOS.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+
+      const frame = document.createElement("div");
+      frame.className = "frame";
+
+      const img = document.createElement("img");
+      img.src = "./" + item.file;
+      img.alt = item.caption;
+      img.loading = "lazy";
+
+      const fallback = document.createElement("div");
+      fallback.className = "fallback";
+      fallback.textContent = "Missing file in folder: " + item.file;
+
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        frame.classList.add("missing");
+      });
+
+      frame.append(img, fallback);
+
+      const caption = document.createElement("div");
+      caption.className = "caption";
+      caption.textContent = item.caption;
+
+      card.append(frame, caption);
+      gallery.appendChild(card);
+    });
+
+    const player = document.getElementById("clipPlayer");
+    const playBtn = document.getElementById("playBtn");
+    const status = document.getElementById("mediaStatus");
+
+    playBtn.addEventListener("click", async () => {
+      try {
+        if (player.paused) {
+          await player.play();
+          playBtn.textContent = "Pause Sound";
+          status.textContent = "Playing.";
+        } else {
+          player.pause();
+          playBtn.textContent = "Play Sound";
+          status.textContent = "Paused.";
+        }
+      } catch (_) {
+        status.textContent = "Could not play AQNivSt79t9_Rg1jOw9Mf55KBWXxj1mJhMgcvxq2-87NkWzBMwZf92rfc_h3PWBPDBtv5hORkjBROz1MDaDs7srv.mp4 — check that it is in the same folder as index.html.";
+      }
+    });
+
+    player.addEventListener("error", () => {
+      status.textContent = "Video/audio file not found in folder. Check exact filename and re-deploy.";
+    });
+  </script>
+</body>
+</html>
